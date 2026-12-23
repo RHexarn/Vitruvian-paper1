@@ -1,0 +1,38 @@
+name: Independent QEC Verification (C1 [[56, 8, 7]])
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: 'Total raw shots per code (split 50/50 Z+X)'
+        required: false
+        default: '200000'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install official PyPI QEC stack
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 1. Exact Algebraic & Stim Circuit Proof (d=6 vs d=7, 24 Rd-0 dets, exact d_circ=3)
+        run: python verify_c1_bb56_d7.py --mode algebraic
+
+      - name: 2. Exact 9-Qubit Non-Clifford Stage-A |T_L> Proof (761 1-faults + 20,475 2-faults)
+        run: python verify_c1_bb56_d7.py --mode stage_a
+
+      - name: 3. Live 100%-Noisy Head-to-Head Verification (Yale [[56,8,6]] vs C1 [[56,8,7]])
+        run: python verify_c1_bb56_d7.py --mode h2h --shots "${{ github.event.inputs.shots || '200000' }}"
