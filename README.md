@@ -5,6 +5,8 @@
 
 **Breaking Self-Duality for Parallel Magic-State Escape: Non-Self-Dual Bivariate Bicycle Code `C1 [[56, 8, 7]]` vs. Yale `BB [[56, 8, 6]]` (`arXiv:2612.17257`)**
 
+*Author:* **Roy-Helge Sæternes Olsen** (Vitruvian Labs) · *Built & verified with the Vitruvian workbench alongside Google Gemini, xAI Grok, and Anthropic Claude (clean-room verification).*
+
 This repository contains a **100% self-contained, zero-cruft verification suite** using only official PyPI open-source solvers (`numpy`, `scipy` HiGHS MILP, `stim`, `ldpc`) so any researcher, referee, or cloud VM can independently verify every algebraic and circuit-level claim in minutes.
 
 ---

@@ -25,7 +25,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 import json
 import math
-import multiprocessing as mp
+import multiprocessing
 import os
 import time
 from typing import Any
@@ -832,7 +832,7 @@ def run_h2h_one(code: dict[str, Any], layers, uv_x, uv_z, *, shots_per_basis: in
             parts = [_h2h_worker(tasks[0])]
         else:
             # Always use 'spawn' to prevent Linux fork()-after-HiGHS-threads deadlocks
-            with ProcessPoolExecutor(max_workers=len(tasks), mp_context=mp.get_context("spawn")) as ex:
+            with ProcessPoolExecutor(max_workers=len(tasks), mp_context=multiprocessing.get_context("spawn")) as ex:
                 parts = list(ex.map(_h2h_worker, tasks))
         ab_all = [sum(p["ab"][i] for p in parts) for i in range(4)]
         entered = shots_per_basis - ab_all[0]
