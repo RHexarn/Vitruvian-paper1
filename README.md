@@ -2,10 +2,11 @@
 
 [![Independent QEC Verification](https://github.com/RHexarn/Vitruvian-paper1/actions/workflows/verify.yml/badge.svg)](https://github.com/RHexarn/Vitruvian-paper1/actions/workflows/verify.yml)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RHexarn/Vitruvian-paper1/blob/main/Verify_C1_BB56_d7_Colab.ipynb)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25551410.svg)](https://doi.org/10.5281/zenodo.25551410)
 
 **Breaking Self-Duality for Parallel Magic-State Escape: Non-Self-Dual Bivariate Bicycle Code `C1 [[56, 8, 7]]` vs. Yale `BB [[56, 8, 6]]` (`arXiv:2612.17257`)**
 
-*Author:* **Roy-Helge Sæternes Olsen** (Vitruvian Labs) · *Built & verified with the Vitruvian workbench alongside Google Gemini, xAI Grok, and Anthropic Claude (clean-room verification).*
+*Author:* **Roy-Helge Sæternes Olsen** (Vitruvian Labs) · *Preprint (Zenodo):* **[`10.5281/zenodo.25551410`](https://doi.org/10.5281/zenodo.25551410)** · *Built & verified with the Vitruvian workbench alongside Google Gemini, xAI Grok, and Anthropic Claude (clean-room verification).*
 
 This repository contains a **100% self-contained, zero-cruft verification suite** using only official PyPI open-source solvers (`numpy`, `scipy` HiGHS MILP, `stim`, `ldpc`) so any researcher, referee, or cloud VM can independently verify every algebraic and circuit-level claim in minutes.
 
